@@ -1,0 +1,19 @@
+{
+  "name": "aquavayu-studio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "sanity start",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/cli": "^3.0.0",
+    "@sanity/base": "^3.0.0",
+    "@sanity/core": "^3.0.0",
+    "@sanity/desk-tool": "^3.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

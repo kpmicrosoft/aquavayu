@@ -1,0 +1,41 @@
+name: Azure Static Web Apps CI/CD
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    name: Build and Deploy Next.js to Azure Static Web Apps
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
+          SANITY_DATASET: ${{ secrets.SANITY_DATASET }}
+          SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
+        run: npm run build
+
+      - name: 'Deploy to Azure Static Web Apps'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }} # Optional, used for PR comments
+          action: 'upload'
+          app_location: '/' # app source code path
+          api_location: 'api' # Azure Functions location (if any)
+          output_location: '.next' # build output
+
+# Notes:
+# - Create the following repository secrets: AZURE_STATIC_WEB_APPS_API_TOKEN, SANITY_PROJECT_ID, SANITY_DATASET, SANITY_READ_TOKEN
+# - If your Next.js app requires Node SSR, consider using Azure App Service or container-based deployment instead.
